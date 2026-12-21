@@ -1,0 +1,33 @@
+# Étape 2 (boutique, validation requise) : définitions des metafields de commande.
+# À exécuter une fois, mutation par mutation, dans l'Admin GraphQL.
+
+mutation {
+  company: metafieldDefinitionCreate(definition: {
+    ownerType: ORDER, namespace: "arte_invoice", key: "company",
+    name: "Invoice – Company name", type: "single_line_text_field",
+    description: "Société saisie par le client sur /apps/invoice"
+  }) { createdDefinition { id } userErrors { field message } }
+
+  vat: metafieldDefinitionCreate(definition: {
+    ownerType: ORDER, namespace: "arte_invoice", key: "vat_number",
+    name: "Invoice – VAT number", type: "single_line_text_field",
+    description: "N° de TVA normalisé (majuscules, sans espaces)"
+  }) { createdDefinition { id } userErrors { field message } }
+
+  vatValid: metafieldDefinitionCreate(definition: {
+    ownerType: ORDER, namespace: "arte_invoice", key: "vat_valid",
+    name: "Invoice – VAT valid (VIES)", type: "boolean",
+    description: "true si VIES a confirmé le numéro"
+  }) { createdDefinition { id } userErrors { field message } }
+
+  vatChecked: metafieldDefinitionCreate(definition: {
+    ownerType: ORDER, namespace: "arte_invoice", key: "vat_checked_at",
+    name: "Invoice – VAT checked at", type: "date_time"
+  }) { createdDefinition { id } userErrors { field message } }
+
+  issued: metafieldDefinitionCreate(definition: {
+    ownerType: ORDER, namespace: "arte_invoice", key: "issued_at",
+    name: "Invoice – Issued with company at", type: "date_time",
+    description: "1er téléchargement d'une facture avec société/TVA : les champs sont alors verrouillés"
+  }) { createdDefinition { id } userErrors { field message } }
+}
