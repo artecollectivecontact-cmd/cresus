@@ -45,8 +45,12 @@ CHROME_EXECUTABLE_PATH=/chemin/vers/chrome npm run sample -- 6928 /tmp/test.pdf
 
 1. Vercel → **New Project** → dépôt `cresus`, **Root Directory = `invoice`**.
 2. Variables d'environnement : voir `.env.example` (`SHOPIFY_*`, `UPSTASH_*`, `PDF_DELIVERY`, `PUBLIC_URL`).
-3. Proxy d'app (custom app) : préfixe `apps`, sous-chemin `invoice`,
-   URL `https://<projet>.vercel.app/api/proxy`.
+3. Custom app (Dev Dashboard → Apps → Create app) :
+   - scopes `read_orders`, `read_all_orders`, `write_orders`, `write_app_proxy` ;
+   - Versions → Create a version → **App proxy** : prefix `apps`, subpath `invoice`,
+     URL `https://<projet>.vercel.app/api/proxy` ;
+   - publier la version, installer l'app sur la boutique, puis copier
+     Client ID / Client secret dans Vercel (`SHOPIFY_CLIENT_ID`, `SHOPIFY_API_SECRET`) et redéployer.
 
 ## Étapes qui touchent la boutique (validation de Bastien avant chacune)
 
